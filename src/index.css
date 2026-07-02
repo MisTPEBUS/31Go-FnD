@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@source "../src";
+@source "../../pages";
+@source "../../assets";
+@source "../../components";
+
+@theme {
+  --color-primary-50: #eef7fc;
+  --color-primary-100: #dcecf7;
+  --color-primary-200: #cde4f3;
+  --color-primary-300: #a9d5ee;
+  --color-primary-500: #4fa3d9;
+  --color-primary-700: #2c6e9b;
+  --color-primary-800: #295a86;
+  --color-primary-900: #183b5b;
+
+  --color-warning-500: #f28c28;
+
+  --radius-soft: 24px;
+  --radius-card: 32px;
+  --radius-logo: 18px;
+
+  --shadow-card: 0 20px 60px rgba(44, 110, 155, 0.12);
+  --shadow-action: 0 12px 30px rgba(44, 110, 155, 0.35);
+
+  --font-sans:
+    "Noto Sans TC", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+:root {
+  --primary-500: #4fa3d9;
+  --primary-700: #2c6e9b;
+  --primary-900: #183b5b;
+  --warning-500: #f28c28;
+  --card-shadow: 0 20px 60px rgba(44, 110, 155, 0.12);
+  --action-shadow: 0 12px 30px rgba(44, 110, 155, 0.35);
+  color: #1f2937;
+  background: #f5f7fa;
+  font-family:
+    "Noto Sans TC", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f5f7fa;
+  touch-action: manipulation;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(79, 163, 217, 0.24);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.primary-gradient {
+  background: linear-gradient(90deg, var(--primary-500), var(--primary-700));
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #183b5b 0%, #295a86 52%, #4e89b9 100%);
+}
+
+.surface-gradient {
+  background: linear-gradient(180deg, #f8fbfd 0%, #f3f7fa 48%, #edf3f7 100%);
+}
+
+.action-shadow {
+  box-shadow: var(--action-shadow);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.soft-scrollbar {
+  scrollbar-color: #bae6fd transparent;
+  scrollbar-width: thin;
+}
+
+.soft-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.soft-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.soft-scrollbar::-webkit-scrollbar-thumb {
+  background: #bae6fd;
+  border-radius: 9999px;
+}
+
+.nav-link.active {
+  color: #fff;
+  background: linear-gradient(90deg, var(--primary-500), var(--primary-700));
+  box-shadow: 0 16px 30px rgba(44, 110, 155, 0.18);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.qr-reader-box video,
+#reader video {
+  border-radius: 24px;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.safe-bottom {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.safe-bottom-sm {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid rgba(79, 163, 217, 0.36);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    color: #0f172a !important;
+    background: #fff !important;
+  }
+
+  .glass-card {
+    border: 1px solid #e2e8f0;
+    box-shadow: none;
+  }
+}
